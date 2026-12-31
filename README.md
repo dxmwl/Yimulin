@@ -4,6 +4,8 @@
 
 线上地址：https://dxmwl.github.io/Yimulin/
 
+英文页：https://dxmwl.github.io/Yimulin/?lang=en
+
 本地预览：
 
 ```bash

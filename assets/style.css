@@ -77,6 +77,24 @@ img { max-width: 100%; display: block; }
 
 .nav-links a:hover { color: var(--ink); }
 
+.lang-toggle {
+  border: 1px solid rgba(63, 111, 88, 0.22);
+  background: #fff;
+  color: var(--accent-deep);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.lang-toggle:hover { background: var(--accent-soft); }
+
+html[data-lang="en"]:not(.i18n-ready) body { visibility: hidden; }
+
 .hero {
   text-align: center;
   padding: 84px 20px 56px;
@@ -508,7 +526,11 @@ footer .license { margin-top: 6px; line-height: 1.7; }
   .platform-grid { grid-template-columns: 1fr; }
   .hero-shots { gap: 10px; }
   .hero-shots .phone { width: min(150px, 30vw); }
+  .nav { gap: 8px; padding: 10px 12px; }
+  .nav-links { gap: 8px; }
   .nav-links a:not(.keep) { display: none; }
+  .nav-links a.keep { font-size: 13px; white-space: nowrap; }
+  .nav .brand { font-size: 16px; }
 }
 
 article.legal {

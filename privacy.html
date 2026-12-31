@@ -8,41 +8,54 @@
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="assets/style.css">
+  <script>
+    (function () {
+      var query = new URLSearchParams(location.search).get("lang");
+      var saved = null;
+      try { saved = localStorage.getItem("yimulin-lang"); } catch (err) {}
+      var lang = (query === "en" || query === "zh") ? query : (saved === "en" || saved === "zh") ? saved : ((navigator.language || "").toLowerCase().indexOf("en") === 0 ? "en" : "zh");
+      document.documentElement.lang = lang === "en" ? "en" : "zh-Hans";
+      document.documentElement.setAttribute("data-lang", lang);
+    })();
+  </script>
 </head>
-<body>
+<body data-page="privacy">
   <nav class="nav">
-    <a class="brand" href="./">
+    <a class="brand" href="./" data-keep-lang>
       <img src="assets/app-icon.png" alt="">
-      一木林
+      <span data-i18n="brand">一木林</span>
     </a>
     <div class="nav-links">
-      <a class="keep" href="./">返回首页</a>
+      <a class="keep" href="./" data-keep-lang data-i18n="navHome">返回首页</a>
+      <button class="lang-toggle keep" id="lang-toggle" type="button">EN</button>
     </div>
   </nav>
 
   <article class="legal">
-    <h1>隐私与支持</h1>
-    <p class="updated">说明根据应用内配置与现有支持页整理，完整条款以官方文本为准。</p>
-    <p class="lead">一木林是多功能工具箱。密码保险箱、便签、待办等数据保存在本机；相机、相册和定位只在使用对应功能时申请。完整约定请阅读官方隐私政策和用户协议。</p>
+    <h1 data-i18n="privacyHeading">隐私与支持</h1>
+    <p class="updated" data-i18n="privacyUpdated">说明根据应用内配置与现有支持页整理，完整条款以官方文本为准。</p>
+    <p class="lead" data-i18n="privacyLead">一木林是多功能工具箱。密码保险箱、便签、待办等数据保存在本机；相机、相册和定位只在使用对应功能时申请。完整约定请阅读官方隐私政策和用户协议。</p>
 
-    <h2>官方文本</h2>
+    <h2 data-i18n="officialTitle">官方文本</h2>
     <ul>
-      <li><a href="https://youquan.dxmwl.com/articleDetail/11">隐私政策</a></li>
-      <li><a href="https://youquan.dxmwl.com/articleDetail/10">用户协议</a></li>
-      <li><a href="https://yimulin-1316145532.cos.ap-guangzhou.myqcloud.com/index.html">技术支持与帮助中心</a></li>
+      <li><a href="https://youquan.dxmwl.com/articleDetail/11" data-i18n="footPolicy">隐私政策</a></li>
+      <li><a href="https://youquan.dxmwl.com/articleDetail/10" data-i18n="footAgreement">用户协议</a></li>
+      <li><a href="https://yimulin-1316145532.cos.ap-guangzhou.myqcloud.com/index.html" data-i18n="supportCenter">技术支持与帮助中心</a></li>
     </ul>
 
-    <h2>常见问题</h2>
-    <p>一木林是什么？一款多功能电子工具箱，包含文字、图片、日常、设备和效率等工具。工具可免费使用，不强制登录。</p>
-    <p>密码保险箱的数据存在哪里？仅在本机加密存储，不会上传到服务器。请妥善保管主密码；主密码遗失后，已存内容无法找回。</p>
-    <p>为什么会申请相机、相册或定位？仅在使用对应功能时申请。相机用于证件照、水印拍摄、扫码和放大镜等；相册用于选图处理和保存；定位用于海拔天气、水印地点等信息。可在系统设置中关闭权限。</p>
-    <p>如何注销账号？登录后进入「我的」→「注销账号」，按提示完成即可删除账号及相关个人信息。</p>
-    <p>iOS 如何开通会员？请以当前应用内说明为准。全部工具仍可免费使用。若账号已在其他端开通会员，可在「我的」中查看状态。</p>
+    <h2 data-i18n="faqTitle">常见问题</h2>
+    <p data-i18n="faq1">一木林是什么？一款多功能电子工具箱，包含文字、图片、日常、设备和效率等工具。工具可免费使用，不强制登录。</p>
+    <p data-i18n="faq2">密码保险箱的数据存在哪里？仅在本机加密存储，不会上传到服务器。请妥善保管主密码；主密码遗失后，已存内容无法找回。</p>
+    <p data-i18n="faq3">为什么会申请相机、相册或定位？仅在使用对应功能时申请。相机用于证件照、水印拍摄、扫码和放大镜等；相册用于选图处理和保存；定位用于海拔天气、水印地点等信息。可在系统设置中关闭权限。</p>
+    <p data-i18n="faq4">如何注销账号？登录后进入「我的」→「注销账号」，按提示完成即可删除账号及相关个人信息。</p>
+    <p data-i18n="faq5">iOS 如何开通会员？请以当前应用内说明为准。全部工具仍可免费使用。若账号已在其他端开通会员，可在「我的」中查看状态。</p>
 
-    <h2>联系我们</h2>
-    <p>功能建议、登录或支付问题，可在应用内「我的」→「意见反馈」提交，或添加客服微信 dxmcpjl。工作日一般会在 1–2 个工作日内回复。</p>
-    <p>备案号：<a href="https://beian.miit.gov.cn">豫ICP备2023000435号-3A</a></p>
-    <a class="back" href="./">← 返回首页</a>
+    <h2 data-i18n="contactTitle">联系我们</h2>
+    <p data-i18n="contactBody">功能建议、登录或支付问题，可在应用内「我的」→「意见反馈」提交，或添加客服微信 dxmcpjl。工作日一般会在 1–2 个工作日内回复。</p>
+    <p><span data-i18n="icpLabel">备案号：</span><a href="https://beian.miit.gov.cn">豫ICP备2023000435号-3A</a></p>
+    <a class="back" href="./" data-keep-lang data-i18n="backHome">← 返回首页</a>
   </article>
+
+  <script src="assets/i18n.js"></script>
 </body>
 </html>
